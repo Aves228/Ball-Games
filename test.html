@@ -880,9 +880,188 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,text
 .ic-label{text-align:center;font-size:13.5px;font-weight:700;color:#3d4a63;margin-top:6px}
 .ic-label.no{color:#a33}
 
+
+
+/* Моя карточка — кнопка сверху справа */
+.my-card-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4f6ef7, #6b5cff);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(79,110,247,.4);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.my-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(79,110,247,.5);
+}
+.my-card-btn.show { display: inline-flex; }
+
+@media (max-width: 700px) {
+  .my-card-btn {
+    top: auto;
+    bottom: 90px;
+    right: 14px;
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+}
+
+.claim-box {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff8e6;
+  border: 1px solid #f0d27a;
+}
+.claim-box h3 { margin-top: 0; color: #9a6b00; }
+
+/* ===== КЛАНЫ ===== */
+.clan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 13px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4f6ef7, #6b5cff);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(79,110,247,.35);
+  transition: transform .18s ease, box-shadow .18s ease, filter .15s ease;
+}
+.clan-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(79,110,247,.42);
+  filter: brightness(1.05);
+}
+.clan-btn.danger {
+  background: linear-gradient(135deg, #e04545, #c53d3d);
+  box-shadow: 0 6px 20px rgba(224,69,69,.3);
+}
+.clan-btn.danger:hover {
+  box-shadow: 0 10px 28px rgba(224,69,69,.4);
+}
+
+.clan-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(16,24,40,.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.clan-modal.open { display: flex; }
+
+.clan-dialog {
+  width: min(100%, 460px);
+  max-height: 88vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  position: relative;
+  animation: slideUp .28s cubic-bezier(.22,.68,0,1.2);
+}
+
+.clan-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  border: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: #eef2f8;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background .15s ease, transform .12s ease;
+}
+.clan-close:hover { background: #e2e8f2; transform: scale(1.05); }
+
+.clan-card-fixed {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9000;
+  background: #fff;
+  border: 1px solid #e3e8f2;
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 32px rgba(18,30,55,.14);
+  min-width: 240px;
+  max-width: 300px;
+  display: none;
+  animation: slideUp .3s ease;
+}
+.clan-card-fixed.show { display: block; }
+.clan-card-fixed h4 { margin: 0 0 6px; font-size: 16px; font-weight: 900; }
+.clan-card-fixed .clan-meta { font-size: 13px; color: #667085; margin-bottom: 10px; line-height: 1.4; }
+.clan-card-fixed .clan-member { font-size: 13.5px; margin: 5px 0; font-weight: 600; }
+
+.clan-section-card {
+  background: linear-gradient(145deg, #f8faff 0%, #fff 100%);
+  border: 1px solid #e3e8f2;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 28px rgba(18,30,55,.06);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.clan-section-card h3 { margin-top: 0; }
+.clan-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  text-align: left;
+}
+.clan-feature {
+  background: #fff;
+  border: 1px solid #e7ebf3;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+.clan-feature b { display: block; margin-bottom: 4px; font-size: 15px; }
+
+@media (max-width: 560px) {
+  .clan-card-fixed {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    min-width: 0;
+  }
+  .clan-dialog { padding: 22px 18px; }
+}
+
 </style>
 </head>
 <body>
+<button id="myCardBtn" class="my-card-btn" onclick="openMyCard()">👤 Моя карточка</button>
+
 <nav>
 <div class="logo">🎯 <span> BALL GAMES TEST </span></div>
 <p class="nav-hint"><span class="nav-arrow nav-arrow-l">👈</span> Листайте меню влево и вправо, чтобы выбрать раздел <span class="nav-arrow nav-arrow-r">👉</span></p>
@@ -892,15 +1071,13 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,text
 <a href="#games">🎮 Игры</a>
 <a href="#abilities">⚡ Способности</a>
 <a href="#titles">🏅 Титулы</a>
-<a href="#admin">🛡️ Админы</a>
 <a href="#clans">⚔️ Кланы</a>
 <a href="#rating">🏆 Топ</a>
 <a href="#wipes">🗓️ Вайпы</a>
 <a href="#paidTitles">👑 Услуги</a>
 <a href="#achievements">🏅 Достижения</a>
-<a href="hall-of-fame.html">🏛️ Музей Ball Games</a>
-<a href="versions.html">📜 Архив версий</a>
-<a href="test.html" rel="noopener">⚠️ Тестовый сайт</a>
+<a href="hall-of-fame.html">🏛️ Музей</a>
+<a href="#auth" id="navAuthLink">👤 Регистрация / Вход</a>
 </div>
 </nav>
 
@@ -1490,7 +1667,37 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,text
 
 
 <section id="clans">
-  <h2>⚔️ Правила кланов и союзов</h2>
+  <h2>⚔️ Система кланов</h2>
+
+  <div class="clan-section-card" style="margin-bottom:28px">
+    <h3 style="margin-top:0">Объединяйся с другими игроками</h3>
+    <p class="muted" style="margin:8px 0 16px">Создай клан или вступи в существующий. Максимум <b>3 участника</b>.</p>
+
+    <div class="clan-features">
+      <div class="clan-feature">
+        <b>👑 Глава</b>
+        Создатель управляет кланом
+      </div>
+      <div class="clan-feature">
+        <b>🔐 Пароль</b>
+        Вступление только по паролю
+      </div>
+      <div class="clan-feature">
+        <b>🏆 Две статистики</b>
+        Клановые + сумма личных побед
+      </div>
+      <div class="clan-feature">
+        <b>3/3</b>
+        Жёсткий лимит участников
+      </div>
+    </div>
+
+    <p class="muted" style="font-size:14px;margin:16px 0 12px">
+      Сначала <b>зарегистрируйся или войди</b> в аккаунт (раздел ниже), затем нажми кнопку.
+    </p>
+    <button class="clan-btn" onclick="openClanMenu()">⚔️ Открыть меню кланов</button>
+  </div>
+
   <p class="muted">Официальные правила клановой системы Ball Games.</p>
 
   <div class="card">
@@ -2231,6 +2438,7 @@ style="display:none">
   </div>
 </section>
 
+
 <section id="auth">
   <h2>👤 Регистрация и вход</h2>
   <div class="card auth-box">
@@ -2239,15 +2447,22 @@ style="display:none">
   <p>
 Ваш ник: <b id="currentNick"></b>
   </p>
-  <p class="muted">
+  <p class="muted" style="margin-bottom:16px">
 Ваш аккаунт привязан к этому нику.
   </p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+    <button class="clan-btn" style="margin:0;padding:11px 16px;font-size:14px" onclick="openMyCard()">👤 Моя карточка</button>
+    <button class="clan-btn" style="margin:0;padding:11px 16px;font-size:14px" onclick="openClanMenu()">⚔️ Кланы</button>
+  </div>
   <button class="logout" onclick="logoutUser()">
 🚪 Выйти
   </button>
   </div>
   <div id="authForms">
   <h3>📝 Создать аккаунт</h3>
+  <p class="muted" style="font-size:13.5px;margin:0 0 10px">
+    Ник должен <b>точно совпадать</b> с тем, под которым ты играешь в Ball Games (как в рейтинге).
+  </p>
   <input
 id="regNick"
 class="auth-input"
@@ -2291,6 +2506,24 @@ placeholder="Пароль">
   </button>
   <p id="authStatus" class="auth-status"></p>
   </div>
+
+  <!-- Привязка старого ника (только с секретным кодом) -->
+  <div class="claim-box" id="claimBox">
+    <h3>🔗 Привязать старый ник</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 12px">
+      Если ты уже есть в топе, но раньше не регистрировался — попроси у администратора <b>секретный код</b> для своего ника.
+      Потом введи ник + код + почту + пароль.
+    </p>
+    <input id="claimNick" class="auth-input" type="text" maxlength="24" placeholder="Ник из рейтинга (например Стёпа)">
+    <input id="claimCode" class="auth-input" type="text" maxlength="20" placeholder="Секретный код от администратора">
+    <input id="claimEmail" class="auth-input" type="email" placeholder="Твоя почта">
+    <input id="claimPassword" class="auth-input" type="password" minlength="6" placeholder="Придумай пароль (мин. 6 символов)">
+    <button class="auth-btn" onclick="claimOldNick()" style="background:linear-gradient(135deg,#d4a017,#e5b43c)">
+      🔗 Привязать ник и создать аккаунт
+    </button>
+    <p id="claimStatus" class="auth-status"></p>
+  </div>
+
   </div>
 </section>
 
@@ -2383,6 +2616,16 @@ rel="noopener">
   </p>
 </footer>
 
+
+<!-- АРХИВ ИСКЛЮЧЁННЫХ (только для админов) -->
+<section id="archiveSection" style="display:none; padding:40px 6%; max-width:900px; margin:0 auto;">
+  <h2>📦 Архив исключённых ников</h2>
+  <p class="muted">Эти игроки скрыты из публичного топа. Только администраторы видят этот раздел.</p>
+  <div id="archiveList" class="grid" style="margin-top:16px">
+    <div class="card"><p>⏳ Загрузка...</p></div>
+  </div>
+</section>
+
 <section id="adminPanel" class="admin-panel">
   <div class="admin-box">
   <h2>🛡️ Админ Ball Games</h2>
@@ -2419,6 +2662,21 @@ placeholder="Пароль">
   <p id="adminStatus" class="admin-status"></p>
   </div>
 </section>
+
+
+<!-- ===== КЛАНЫ UI ===== -->
+<div id="clanButtonWrap" style="display:none; text-align:center; margin: 28px 0 8px;">
+  <button class="clan-btn" onclick="openClanMenu()">⚔️ Кланы</button>
+</div>
+
+<div id="clanModal" class="clan-modal">
+  <div class="clan-dialog">
+    <button class="clan-close" type="button" onclick="closeClanMenu()">×</button>
+    <div id="clanModalContent"></div>
+  </div>
+</div>
+
+<div id="clanCardFixed" class="clan-card-fixed"></div>
 
 <!-- ПРОФИЛЬ ИГРОКА -->
 <div id="playerProfileModal" class="profile-modal">
@@ -2559,6 +2817,9 @@ const value=String(player.punishment).toLowerCase();
 
 // Мут только обнуляет победы и никогда не показывает подпись под игроком.
 if(value==="mute") return "";
+
+// Исключение — скрыт из публичного топа
+if(value==="exclude") return "📦 Исключён";
 
 // Тайм-аут и бан показываются только до указанного срока.
 if(value==="timeout" || value==="ban"){
@@ -2750,12 +3011,14 @@ if(error){
 throw error;
 }
 
-const visibleData=(data||[]).filter(
-player=>
-String(player.name??"")
-.trim()
-.toLowerCase()!=="кирилл"
-);
+const isAdm = await isAdmin();
+const visibleData=(data||[]).filter(player=>{
+  const name = String(player.name??"").trim().toLowerCase();
+  if (name === "кирилл") return false;
+  // Исключённых видят только админы
+  if (String(player.punishment||"").toLowerCase() === "exclude" && !isAdm) return false;
+  return true;
+});
 
 for(const player of visibleData){
 
@@ -2956,9 +3219,9 @@ if(savedWarning.error){
 }
 
 const choice=prompt(
-"🚨 У игрока 3 предупреждения. Выбери наказание:\n1 — Мут (обнулить победы без подписи)\n2 — Тайм-аут (срок в днях)\n3 — Бан (обнулить победы и выбрать срок в днях)\n\nВведи 1, 2 или 3."
+"🚨 У игрока 3 предупреждения. Выбери наказание:\n1 — Мут (обнулить победы)\n2 — Тайм-аут (срок в днях)\n3 — Бан (обнулить победы + срок)\n4 — Исключение (убрать из публичного топа, только для админов)\n\nВведи 1, 2, 3 или 4."
 );
-const kinds={"1":"mute","2":"timeout","3":"ban"};
+const kinds={"1":"mute","2":"timeout","3":"ban","4":"exclude"};
 const punishment=kinds[String(choice||"").trim()];
 if(!punishment){
   alert("⚠️ Наказание не выбрано. Предупреждения остались 3/3 — нажми ⚠️ +1 ещё раз, чтобы выбрать наказание.");
@@ -2970,6 +3233,10 @@ const updates={warnings:0,punishment:null,punishment_until:null};
 if(punishment==="mute"){
   updates.wins=0;
   updates.punishment="mute";
+}else if(punishment==="exclude"){
+  updates.wins=0;
+  updates.punishment="exclude";
+  updates.punishment_until=null;
 }else if(punishment==="timeout" || punishment==="ban"){
   const rawDays=prompt(punishment==="timeout" ? "На сколько дней выдать тайм-аут? Например, 7." : "На сколько дней выдать бан? Например, 7.");
   if(rawDays===null || !String(rawDays).trim()){
@@ -2999,175 +3266,163 @@ alert("✅ Наказание применено.");
 await loadRating();
 }
 
+
 /* =========================
-   АВТОРИЗАЦИЯ ПОЛЬЗОВАТЕЛЯ
+   АВТОРИЗАЦИЯ ПОЛЬЗОВАТЕЛЯ (переделано)
 ========================= */
 
-async function registerUser(){
+async function ensurePlayerExists(nick) {
+  // Создаём или находим игрока по нику. Важно для старых аккаунтов.
+  if (!nick) return null;
 
-const nick=document.getElementById("regNick")?.value.trim();
+  const { data: existing } = await db
+    .from("players")
+    .select("id, name, wins")
+    .eq("name", nick)
+    .maybeSingle();
 
-if(nick && (nick.length<2 || /[<>]/.test(nick))){
-const status=document.getElementById("authStatus");
-if(status)status.textContent="⚠️ Некорректный ник.";
-return;
-}
-const email=document.getElementById("regEmail")?.value.trim();
-const password=document.getElementById("regPassword")?.value;
+  if (existing) return existing;
 
-const status=document.getElementById("authStatus");
+  const { data: created, error } = await db
+    .from("players")
+    .insert({ name: nick, wins: 0, warnings: 0 })
+    .select("id, name, wins")
+    .single();
 
-if(!nick||!email||!password){
-
-if(status){
-status.textContent="⚠️ Заполни все поля.";
-}
-
-return;
-
-}
-
-if(password.length<6){
-
-if(status){
-status.textContent=
-"⚠️ Пароль должен содержать минимум 6 символов.";
+  if (error) {
+    console.error("ensurePlayerExists error:", error);
+    return null;
+  }
+  return created;
 }
 
-return;
+async function registerUser() {
+  const nick = document.getElementById("regNick")?.value.trim();
+  const email = document.getElementById("regEmail")?.value.trim();
+  const password = document.getElementById("regPassword")?.value;
+  const status = document.getElementById("authStatus");
 
+  if (!nick || nick.length < 2) {
+    if (status) status.textContent = "⚠️ Ник должен быть минимум 2 символа";
+    return;
+  }
+  if (/[<>]/.test(nick)) {
+    if (status) status.textContent = "⚠️ В нике нельзя использовать < >";
+    return;
+  }
+  if (!email || !email.includes("@")) {
+    if (status) status.textContent = "⚠️ Введи корректный email";
+    return;
+  }
+  if (!password || password.length < 6) {
+    if (status) status.textContent = "⚠️ Пароль минимум 6 символов";
+    return;
+  }
+
+  if (status) status.textContent = "⏳ Создаём аккаунт...";
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { nickname: nick }
+    }
+  });
+
+  if (error) {
+    if (status) status.textContent = "❌ " + error.message;
+    return;
+  }
+
+  // Создаём запись в players
+  await ensurePlayerExists(nick);
+
+  if (status) {
+    status.textContent = data.user?.identities?.length === 0
+      ? "⚠️ Этот email уже зарегистрирован. Попробуй войти."
+      : "✅ Аккаунт создан! Теперь можно войти.";
+  }
+
+  // Очищаем поля
+  document.getElementById("regNick").value = "";
+  document.getElementById("regEmail").value = "";
+  document.getElementById("regPassword").value = "";
 }
 
-const {data,error}=await db.auth.signUp({
-email,
-password,
-data:{
-nickname:nick
-}
-});
+async function loginUser() {
+  const email = document.getElementById("loginEmail")?.value.trim();
+  const password = document.getElementById("loginPassword")?.value;
+  const status = document.getElementById("authStatus");
 
-if(error){
+  if (!email || !password) {
+    if (status) status.textContent = "⚠️ Заполни email и пароль";
+    return;
+  }
 
-if(status){
-status.textContent=
-"❌ "+error.message;
-}
+  if (status) status.textContent = "⏳ Входим...";
 
-return;
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
 
-}
+  if (error) {
+    if (status) status.textContent = "❌ " + error.message;
+    return;
+  }
 
-if(data.user){
+  // После входа обязательно создаём/находим игрока по нику
+  const nick = data.user?.user_metadata?.nickname || data.user?.email?.split("@")[0] || "Игрок";
+  await ensurePlayerExists(nick);
 
-const playerResult=await db
-.from("players")
-.select("id")
-.eq("name",nick)
-.maybeSingle();
-
-if(!playerResult.data){
-
-const insertResult=await db
-.from("players")
-.insert({
-name:nick,
-wins:0,
-warnings:0
-});
-
-if(insertResult.error){
-
-console.error(
-"Ошибка создания игрока:",
-insertResult.error
-);
-
+  if (status) status.textContent = "✅ Вход выполнен!";
+  await showLoggedUser();
 }
 
+async function showLoggedUser() {
+  const { data } = await db.auth.getUser();
+  const user = data?.user;
+
+  const logged = document.getElementById("authLogged");
+  const forms = document.getElementById("authForms");
+  const nickElement = document.getElementById("currentNick");
+
+  if (!user) {
+    if (logged) logged.style.display = "none";
+    if (forms) forms.style.display = "block";
+    const btnWrap = document.getElementById("clanButtonWrap");
+    if (btnWrap) btnWrap.style.display = "none";
+    const card = document.getElementById("clanCardFixed");
+    if (card) card.classList.remove("show");
+    updateNavAuth(false);
+    return;
+  }
+
+  const nick = user.user_metadata?.nickname || user.email || "Пользователь";
+
+  // На всякий случай создаём игрока, если его ещё нет
+  await ensurePlayerExists(nick);
+
+  if (nickElement) nickElement.textContent = nick;
+  if (logged) logged.style.display = "block";
+  if (forms) forms.style.display = "none";
+
+  updateNavAuth(true, nick);
+
+  try {
+    await loadClanCard();
+  } catch (e) {
+    console.error("loadClanCard after login:", e);
+  }
 }
 
-}
-
-if(status){
-
-status.textContent=
-"✅ Аккаунт создан! Проверьте почту, если требуется подтверждение.";
-
-}
-
-}
-
-
-async function loginUser(){
-
-const email=document.getElementById("loginEmail")?.value.trim();
-const password=document.getElementById("loginPassword")?.value;
-const status=document.getElementById("authStatus");
-
-const {data,error}=await db.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-
-if(status){
-status.textContent="❌ "+error.message;
-}
-
-return;
-
-}
-
-if(status){
-status.textContent="✅ Вход выполнен.";
-}
-
-await showLoggedUser();
-
-}
-
-
-async function showLoggedUser(){
-
-const {data}=await db.auth.getUser();
-
-const user=data?.user;
-
-const logged=document.getElementById("authLogged");
-const forms=document.getElementById("authForms");
-const nickElement=document.getElementById("currentNick");
-
-if(!user){
-
-if(logged)logged.style.display="none";
-if(forms)forms.style.display="block";
-
-return;
-
-}
-
-const nick=
-user.user_metadata?.nickname||
-user.email||
-"Пользователь";
-
-if(nickElement){
-nickElement.textContent=nick;
-}
-
-if(logged)logged.style.display="block";
-if(forms)forms.style.display="none";
-
-}
-
-
-async function logoutUser(){
-
-await db.auth.signOut();
-
-await showLoggedUser();
-
+async function logoutUser() {
+  await db.auth.signOut();
+  await showLoggedUser();
+  const card = document.getElementById("clanCardFixed");
+  if (card) card.classList.remove("show");
+  const btnWrap = document.getElementById("clanButtonWrap");
+  if (btnWrap) btnWrap.style.display = "none";
 }
 
 
@@ -3197,6 +3452,7 @@ return;
 }
 
 await setupAdmin();
+  try { await loadArchive(); } catch(e) {}
 
 const adminAccess = await checkAdminAccess();
 
@@ -3596,6 +3852,11 @@ ${escapeHtml(formatPunishment(player)||"Активен")}
 
 </div>
 
+<div id="profileClanBlock" style="margin-top:18px;display:none">
+  <h3 style="margin:0 0 10px">⚔️ Клан</h3>
+  <div id="profileClanContent" class="card" style="margin:0;padding:14px 16px;background:#f4f7ff;border-color:#d0d8ff"></div>
+</div>
+
 <div style="margin-top:22px">
 
 <h3>🏅 Достижения</h3>
@@ -3638,9 +3899,47 @@ document.getElementById("profileAchievementCount");
 const adminPanel=
 document.getElementById("achievementAdminPanel");
 
+
 if(count){
 count.textContent=earned.length;
 }
+
+// Показываем клан в карточке, если это текущий пользователь
+try {
+  const { data: u } = await db.auth.getUser();
+  const currentNick = (u?.user?.user_metadata?.nickname || "").trim().toLowerCase();
+  const playerNick = String(player.name || "").trim().toLowerCase();
+
+  const clanBlock = document.getElementById("profileClanBlock");
+  const clanContent = document.getElementById("profileClanContent");
+
+  if (clanBlock && clanContent && currentNick && currentNick === playerNick) {
+    const { data: clanInfo } = await db.rpc("get_my_clan_info");
+    if (clanInfo) {
+      clanContent.innerHTML = `
+        <div style="font-weight:900;font-size:16px;margin-bottom:6px">⚔️ ${escapeHtml(clanInfo.clan_name)}</div>
+        <div style="font-size:13px;color:#667085;margin-bottom:8px">
+          ${clanInfo.member_count}/3 · Клановые: <b>${clanInfo.clan_wins || 0}</b> · Всего: <b>${clanInfo.total_wins || 0}</b>
+        </div>
+        <div style="font-size:13px">
+          ${(clanInfo.members || []).map(m => 
+            `${m.role === "leader" ? "👑" : "•"} ${escapeHtml(m.name)} (${m.wins || 0})`
+          ).join("<br>")}
+        </div>
+      `;
+      clanBlock.style.display = "block";
+    } else {
+      clanContent.innerHTML = `<span class="muted">Ты пока не состоишь в клане</span>
+        <br><button class="clan-btn" style="margin-top:10px;padding:10px 16px;font-size:14px" onclick="closePlayerProfile();openClanMenu()">Вступить / Создать</button>`;
+      clanBlock.style.display = "block";
+    }
+  } else if (clanBlock) {
+    clanBlock.style.display = "none";
+  }
+} catch (e) {
+  console.error("Ошибка загрузки клана в профиль:", e);
+}
+
 
 const earnedIds=new Set(
 earned.map(item=>Number(item.achievement_id))
@@ -4100,6 +4399,402 @@ registerUser();
 
 });
 
+
+
+
+/* =========================
+   АРХИВ ИСКЛЮЧЁННЫХ
+========================= */
+
+async function loadArchive() {
+  const section = document.getElementById("archiveSection");
+  const list = document.getElementById("archiveList");
+  if (!section || !list) return;
+
+  const admin = await isAdmin();
+  if (!admin) {
+    section.style.display = "none";
+    return;
+  }
+
+  section.style.display = "block";
+  list.innerHTML = `<div class="card"><p>⏳ Загрузка архива...</p></div>`;
+
+  const { data, error } = await db
+    .from("players")
+    .select("*")
+    .eq("punishment", "exclude")
+    .order("name");
+
+  if (error) {
+    list.innerHTML = `<div class="card danger"><p>❌ ${escapeHtml(error.message)}</p></div>`;
+    return;
+  }
+
+  if (!data || !data.length) {
+    list.innerHTML = `<div class="card"><p>Архив пуст — исключённых игроков нет.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = data.map(p => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <b style="font-size:17px">${escapeHtml(p.name)}</b>
+          <div class="muted" style="font-size:13px">Побед было: ${p.wins || 0}</div>
+        </div>
+        <button class="admin-btn plus" onclick="restorePlayer('${p.id}')">↩️ Вернуть в топ</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function restorePlayer(playerId) {
+  if (!confirm("Вернуть этого игрока в публичный топ?")) return;
+
+  const { error } = await db
+    .from("players")
+    .update({ punishment: null, punishment_until: null })
+    .eq("id", playerId);
+
+  if (error) {
+    alert("❌ " + error.message);
+    return;
+  }
+
+  alert("✅ Игрок возвращён в топ");
+  await loadArchive();
+  await loadRating();
+}
+
+
+/* =========================
+   ПРИВЯЗКА СТАРОГО НИКА + МОЯ КАРТОЧКА
+========================= */
+
+async function claimOldNick() {
+  const nick = document.getElementById("claimNick")?.value.trim();
+  const code = document.getElementById("claimCode")?.value.trim();
+  const email = document.getElementById("claimEmail")?.value.trim();
+  const password = document.getElementById("claimPassword")?.value;
+  const status = document.getElementById("claimStatus");
+
+  if (!nick || nick.length < 2) {
+    if (status) status.textContent = "⚠️ Введи ник из рейтинга";
+    return;
+  }
+  if (!code) {
+    if (status) status.textContent = "⚠️ Введи секретный код от администратора";
+    return;
+  }
+  if (!email || !email.includes("@")) {
+    if (status) status.textContent = "⚠️ Введи нормальную почту";
+    return;
+  }
+  if (!password || password.length < 6) {
+    if (status) status.textContent = "⚠️ Пароль минимум 6 символов";
+    return;
+  }
+
+  if (status) status.textContent = "⏳ Проверяем ник и код...";
+
+  // Проверяем ник + секретный код
+  const { data: existingPlayer, error: checkError } = await db
+    .from("players")
+    .select("id, name, wins, claim_code")
+    .eq("name", nick)
+    .maybeSingle();
+
+  if (checkError) {
+    if (status) status.textContent = "❌ Ошибка проверки: " + checkError.message;
+    return;
+  }
+
+  if (!existingPlayer) {
+    if (status) status.textContent = "❌ Такого ника нет в рейтинге. Проверь написание.";
+    return;
+  }
+
+  if (!existingPlayer.claim_code || existingPlayer.claim_code !== code) {
+    if (status) status.textContent = "❌ Неверный секретный код";
+    return;
+  }
+
+  if (status) status.textContent = "⏳ Создаём аккаунт...";
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { nickname: nick }
+    }
+  });
+
+  if (error) {
+    if (status) status.textContent = "❌ " + error.message;
+    return;
+  }
+
+  // Очищаем claim_code после успешной привязки (чтобы нельзя было использовать повторно)
+  await db.from("players").update({ claim_code: null }).eq("id", existingPlayer.id);
+
+  if (status) {
+    status.textContent = "✅ Ник «" + nick + "» успешно привязан! Теперь войди через форму выше.";
+  }
+
+  document.getElementById("claimNick").value = "";
+  document.getElementById("claimCode").value = "";
+  document.getElementById("claimEmail").value = "";
+  document.getElementById("claimPassword").value = "";
+}
+
+async function openMyCard() {
+  // Открываем карточку текущего вошедшего игрока
+  const { data } = await db.auth.getUser();
+  const user = data?.user;
+  if (!user) {
+    alert("Сначала войди в аккаунт");
+    return;
+  }
+
+  const nick = user.user_metadata?.nickname || user.email || "";
+  if (!nick) {
+    alert("Не удалось определить ник");
+    return;
+  }
+
+  // Ищем игрока в рейтинге
+  let player = currentRatingPlayers.find(p => 
+    String(p.name || "").trim().toLowerCase() === nick.trim().toLowerCase()
+  );
+
+  if (!player) {
+    // Пробуем загрузить рейтинг заново
+    await loadRating();
+    player = currentRatingPlayers.find(p => 
+      String(p.name || "").trim().toLowerCase() === nick.trim().toLowerCase()
+    );
+  }
+
+  if (!player) {
+    // Создаём временный объект
+    player = { name: nick, wins: 0, warnings: 0, id: null };
+  }
+
+  await renderPlayerProfile(player);
+}
+
+function updateNavAuth(isLoggedIn, nick) {
+  const link = document.getElementById("navAuthLink");
+  if (!link) return;
+  if (isLoggedIn) {
+    link.textContent = "👤 Аккаунт";
+    link.href = "#auth";
+  } else {
+    link.textContent = "👤 Регистрация / Вход";
+    link.href = "#auth";
+  }
+
+  const btn = document.getElementById("myCardBtn");
+  if (btn) {
+    if (isLoggedIn) btn.classList.add("show");
+    else btn.classList.remove("show");
+  }
+}
+
+
+/* =========================
+   КЛАНЫ
+========================= */
+
+async function openClanMenu() {
+  const modal = document.getElementById("clanModal");
+  const content = document.getElementById("clanModalContent");
+  if (!modal || !content) return;
+
+  const { data } = await db.auth.getUser();
+  if (!data?.user) {
+    alert("Сначала войди в аккаунт");
+    return;
+  }
+
+  content.innerHTML = `<p style="text-align:center;color:#667085">⏳ Загружаем...</p>`;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  const { data: clanInfo, error } = await db.rpc("get_my_clan_info");
+
+  if (error) {
+    console.error(error);
+    content.innerHTML = `<p style="color:#e04545">Ошибка: ${escapeHtml(error.message)}</p>
+      <button class="clan-btn" style="margin-top:12px" onclick="closeClanMenu()">Закрыть</button>`;
+    return;
+  }
+
+  if (clanInfo) {
+    const membersHtml = (clanInfo.members || []).map(m => `
+      <div class="clan-member" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f2f7">
+        <span>${m.role === "leader" ? "👑" : "•"} <b>${escapeHtml(m.name || "Игрок")}</b></span>
+        <span style="color:#667085">${m.wins || 0} побед ${m.role === "leader" ? "· Глава" : ""}</span>
+      </div>
+    `).join("");
+
+    content.innerHTML = `
+      <h3 style="margin:0 0 6px;font-size:22px">⚔️ ${escapeHtml(clanInfo.clan_name)}</h3>
+      <p class="muted" style="margin:0 0 16px">Твой клан · ${clanInfo.member_count}/3 участников</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+        <div style="background:#f4f7ff;border-radius:14px;padding:14px;text-align:center">
+          <div style="font-size:12px;color:#667085;font-weight:700">Клановые победы</div>
+          <div style="font-size:24px;font-weight:1000;color:#4f6ef7">${clanInfo.clan_wins || 0}</div>
+        </div>
+        <div style="background:#f4f7ff;border-radius:14px;padding:14px;text-align:center">
+          <div style="font-size:12px;color:#667085;font-weight:700">Победы клана</div>
+          <div style="font-size:24px;font-weight:1000;color:#4f6ef7">${clanInfo.total_wins || 0}</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px">
+        <div style="font-weight:800;margin-bottom:8px">Участники</div>
+        ${membersHtml || "<p class='muted'>Нет данных</p>"}
+      </div>
+
+      <button class="clan-btn danger" style="width:100%" onclick="leaveClan()">Выйти из клана</button>
+    `;
+  } else {
+    content.innerHTML = `
+      <h3 style="margin:0 0 8px;font-size:22px">⚔️ Кланы</h3>
+      <p class="muted" style="margin:0 0 20px">Максимум 3 игрока в одном клане. Создай свой или вступи по паролю.</p>
+
+      <div style="background:#f8faff;border:1px solid #e5ebf7;border-radius:16px;padding:18px;margin-bottom:18px">
+        <h4 style="margin:0 0 12px">Создать клан</h4>
+        <input id="newClanName" class="auth-input" placeholder="Название (2–24 символа)" maxlength="24">
+        <input id="newClanPass" class="auth-input" type="password" placeholder="Пароль (минимум 4 символа)">
+        <button class="clan-btn" style="width:100%;margin-top:8px" onclick="createClan()">Создать клан</button>
+      </div>
+
+      <div style="background:#f8faff;border:1px solid #e5ebf7;border-radius:16px;padding:18px">
+        <h4 style="margin:0 0 12px">Вступить в клан</h4>
+        <input id="joinClanName" class="auth-input" placeholder="Название клана">
+        <input id="joinClanPass" class="auth-input" type="password" placeholder="Пароль клана">
+        <button class="clan-btn" style="width:100%;margin-top:8px" onclick="joinClan()">Вступить</button>
+      </div>
+    `;
+  }
+}
+
+function closeClanMenu() {
+  const modal = document.getElementById("clanModal");
+  if (modal) modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+async function createClan() {
+  const name = document.getElementById("newClanName")?.value.trim();
+  const pass = document.getElementById("newClanPass")?.value;
+
+  if (!name || name.length < 2) {
+    alert("Название должно быть от 2 символов");
+    return;
+  }
+  if (!pass || pass.length < 4) {
+    alert("Пароль минимум 4 символа");
+    return;
+  }
+
+  const { error } = await db.rpc("create_clan", {
+    clan_name: name,
+    clan_password: pass
+  });
+
+  if (error) {
+    alert("❌ " + (error.message || "Не удалось создать клан"));
+    return;
+  }
+
+  alert("✅ Клан создан! Ты — глава.");
+  closeClanMenu();
+  await loadClanCard();
+}
+
+async function joinClan() {
+  const name = document.getElementById("joinClanName")?.value.trim();
+  const pass = document.getElementById("joinClanPass")?.value;
+
+  if (!name || !pass) {
+    alert("Заполни название и пароль");
+    return;
+  }
+
+  const { error } = await db.rpc("join_clan", {
+    clan_name: name,
+    clan_password: pass
+  });
+
+  if (error) {
+    alert("❌ " + (error.message || "Не удалось вступить"));
+    return;
+  }
+
+  alert("✅ Ты вступил в клан!");
+  closeClanMenu();
+  await loadClanCard();
+}
+
+async function leaveClan() {
+  if (!confirm("Точно выйти из клана?")) return;
+
+  const { error } = await db.rpc("leave_clan");
+
+  if (error) {
+    alert("❌ " + (error.message || "Не удалось выйти"));
+    return;
+  }
+
+  alert("Ты вышел из клана");
+  closeClanMenu();
+  await loadClanCard();
+}
+
+async function loadClanCard() {
+  const card = document.getElementById("clanCardFixed");
+  const btnWrap = document.getElementById("clanButtonWrap");
+  if (!card) return;
+
+  try {
+    const { data: userData } = await db.auth.getUser();
+    if (!userData?.user) {
+      card.classList.remove("show");
+      if (btnWrap) btnWrap.style.display = "none";
+      return;
+    }
+
+    if (btnWrap) btnWrap.style.display = "block";
+
+    const { data: info, error } = await db.rpc("get_my_clan_info");
+
+    if (error || !info) {
+      card.classList.remove("show");
+      return;
+    }
+
+    const membersLine = (info.members || [])
+      .map(m => `${m.role === "leader" ? "👑" : "•"} ${escapeHtml(m.name || "?")} (${m.wins || 0})`)
+      .join("<br>");
+
+    card.innerHTML = `
+      <h4>⚔️ ${escapeHtml(info.clan_name)}</h4>
+      <div class="clan-meta">${info.member_count}/3 · Клановые: <b>${info.clan_wins || 0}</b> · Всего: <b>${info.total_wins || 0}</b></div>
+      <div style="font-size:13px;line-height:1.5">${membersLine}</div>
+    `;
+    card.classList.add("show");
+  } catch (e) {
+    console.error("loadClanCard error:", e);
+    card.classList.remove("show");
+  }
+}
+
+
 /* =========================
 ЗАПУСК
 ========================= */
@@ -4157,6 +4852,22 @@ error
 
 }
 
+try {
+  await loadClanCard();
+} catch (e) {
+  console.error("Ошибка загрузки клана:", e);
+}
+
+try {
+  const { data } = await db.auth.getUser();
+  if (data?.user) {
+    const n = data.user.user_metadata?.nickname || data.user.email || "";
+    updateNavAuth(true, n);
+  } else {
+    updateNavAuth(false);
+  }
+} catch (e) {}
+
 }
 
 init();
@@ -4171,4 +4882,4 @@ setInterval(updateWipeStatus,30*1000);
 
 </script>
 </body>
-  </html>
+      </html>
