@@ -3,140 +3,292 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>📂 Архив версий Ball Games</title>
-
 <style>
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-deep: #040711;
+    --bg-mid: #080d1c;
+    --bg-card: #0c152b;
+    --border: #26385f;
+    --text: #e8eefc;
+    --text-muted: #9eadd0;
+    --accent-blue: #4da3ff;
+    --accent-purple: #a855f7;
+    --accent-yellow: #ffd43b;
+    --accent-red: #ff3b30;
+    --accent-green: #34d399;
+    --accent-white: #f1f5f9;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     background:
-        radial-gradient(circle at top, #172b55 0%, #080d1c 45%, #040711 100%);
-    color: white;
+        radial-gradient(ellipse 120% 80% at 50% -20%, #1a2f5c 0%, transparent 55%),
+        radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #0a1228 0%, var(--bg-deep) 100%);
+    color: var(--text);
     min-height: 100vh;
+    line-height: 1.55;
 }
 
-/* Навигация */
+/* ===== Навигация ===== */
+.nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5, 9, 20, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
 
-nav {
+nav.main-nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
-    padding: 15px;
-    background: rgba(5, 9, 20, 0.95);
-    border-bottom: 1px solid #263a68;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    gap: 8px;
+    padding: 10px 16px 6px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-nav a {
-    color: white;
+nav.main-nav a {
+    color: var(--text);
     text-decoration: none;
     background: #142342;
-    padding: 10px 15px;
+    padding: 9px 14px;
     border-radius: 10px;
-    transition: 0.2s;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+    border: 1px solid transparent;
 }
 
-nav a:hover {
-    background: #23447d;
-    transform: translateY(-2px);
+nav.main-nav a:hover {
+    background: #1e3a6e;
+    transform: translateY(-1px);
 }
 
-/* Заголовок */
+nav.main-nav a.external {
+    background: rgba(77, 163, 255, 0.12);
+    border-color: rgba(77, 163, 255, 0.25);
+}
 
+nav.main-nav a.external:hover {
+    background: rgba(77, 163, 255, 0.22);
+}
+
+/* Внутренняя навигация по архиву */
+.archive-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 16px 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(38, 56, 95, 0.5);
+}
+
+.archive-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(20, 35, 66, 0.6);
+    border: 1px solid rgba(38, 56, 95, 0.6);
+    transition: all 0.2s;
+}
+
+.archive-nav a:hover {
+    color: white;
+    background: rgba(77, 163, 255, 0.2);
+    border-color: rgba(77, 163, 255, 0.4);
+}
+
+/* ===== Hero ===== */
 .hero {
     text-align: center;
-    padding: 55px 20px 35px;
+    padding: 48px 20px 28px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin: 0 0 12px;
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
 }
 
 .hero p {
-    color: #aebce0;
-    font-size: 17px;
+    color: var(--text-muted);
+    font-size: 16px;
 }
 
-/* Контент */
-
+/* ===== Контейнер ===== */
 .container {
-    max-width: 950px;
-    margin: auto;
-    padding: 20px;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 20px 60px;
 }
 
+/* ===== Легенда ===== */
 .legend {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 35px;
+    gap: 8px;
+    margin-bottom: 28px;
 }
 
 .legend span {
     background: #111d36;
-    padding: 10px 15px;
+    padding: 8px 14px;
     border-radius: 12px;
-    border: 1px solid #293b65;
+    border: 1px solid var(--border);
+    font-size: 13px;
 }
 
-/* Текущая версия */
+/* ===== Текущие версии ===== */
+.current-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 640px) {
+    .current-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 .current {
     text-align: center;
-    background: linear-gradient(135deg, #182f59, #0d1932);
+    background: linear-gradient(145deg, #182f59, #0d1932);
     border: 1px solid #3c5d98;
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 45px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+.current .label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .current strong {
     display: block;
-    font-size: 24px;
-    margin-top: 7px;
+    font-size: 20px;
+    margin: 6px 0 8px;
 }
 
-.note {
+.current .note {
     color: #9eadd0;
-    font-size: 14px;
-    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
 }
 
-/* Заголовки */
-
-h2 {
-    margin-top: 45px;
-    margin-bottom: 18px;
-    font-size: 27px;
+/* ===== Заголовки ЭПОХ (отличаются от версий) ===== */
+.epoch {
+    margin: 52px 0 22px;
+    position: relative;
+    text-align: center;
 }
 
-/* Карточки */
+.epoch::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(77, 163, 255, 0.35), transparent);
+    z-index: 0;
+}
 
+.epoch-badge {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #122448, #0a162e);
+    border: 1px solid rgba(77, 163, 255, 0.45);
+    color: #c5d8ff;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 0 24px rgba(77, 163, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.epoch-badge .icon {
+    font-size: 22px;
+}
+
+.epoch.special .epoch-badge {
+    border-color: rgba(168, 85, 247, 0.5);
+    background: linear-gradient(135deg, #1a1535, #0e0a22);
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    color: #e0d0ff;
+}
+
+.epoch.future .epoch-badge {
+    border-color: rgba(255, 212, 59, 0.4);
+    background: linear-gradient(135deg, #2a2410, #1a1608);
+    box-shadow: 0 0 24px rgba(255, 212, 59, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    color: #ffe9a0;
+}
+
+/* Подзаголовки версий внутри эпох */
+.version-group {
+    margin: 28px 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #a8bce8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.version-group::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(38, 56, 95, 0.8), transparent);
+}
+
+/* ===== Карточки версий ===== */
 .version {
-    margin-bottom: 13px;
-    border-radius: 15px;
+    margin-bottom: 10px;
+    border-radius: 14px;
     overflow: hidden;
-    background: #0c152b;
-    border: 1px solid #26385f;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+}
+
+.version:hover {
+    border-color: #3a5280;
 }
 
 .version summary {
     cursor: pointer;
-    padding: 17px 20px;
-    font-size: 18px;
-    font-weight: bold;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 600;
     list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
 }
 
 .version summary::-webkit-details-marker {
@@ -145,8 +297,10 @@ h2 {
 
 .version summary::after {
     content: "＋";
-    float: right;
+    margin-left: auto;
     color: #9fb3df;
+    font-weight: 400;
+    font-size: 15px;
 }
 
 .version[open] summary::after {
@@ -154,128 +308,170 @@ h2 {
 }
 
 .content {
-    padding: 0 20px 20px;
+    padding: 0 18px 18px;
     color: #c8d3ec;
-    line-height: 1.65;
+    font-size: 14.5px;
+    line-height: 1.7;
 }
 
-/* Цвета */
-
+/* Цветовые акценты слева */
 .release {
-    border-left: 5px solid #ff3b30;
+    border-left: 4px solid var(--accent-red);
 }
-
 .beta {
-    border-left: 5px solid #a855f7;
+    border-left: 4px solid var(--accent-purple);
 }
-
 .snapshot {
-    border-left: 5px solid #ffd43b;
+    border-left: 4px solid var(--accent-yellow);
 }
-
 .early {
-    border-left: 5px solid #4da3ff;
+    border-left: 4px solid var(--accent-blue);
+}
+.revision {
+    border-left: 4px solid var(--accent-white);
 }
 
 .release summary {
-    background: rgba(255, 59, 48, .08);
+    background: rgba(255, 59, 48, 0.07);
 }
-
 .beta summary {
-    background: rgba(168, 85, 247, .08);
+    background: rgba(168, 85, 247, 0.07);
 }
-
 .snapshot summary {
-    background: rgba(255, 212, 59, .08);
+    background: rgba(255, 212, 59, 0.07);
 }
-
 .early summary {
-    background: rgba(77, 163, 255, .08);
+    background: rgba(77, 163, 255, 0.07);
 }
-.revision {
-    border-left: 5px solid #ffffff;
-}
-
 .revision summary {
-    background: rgba(255, 255, 255, .08);
-    }
-/* Футер */
+    background: rgba(255, 255, 255, 0.06);
+}
 
+/* Будущее */
+.future-box {
+    text-align: center;
+    background: linear-gradient(145deg, #1e1a0c, #12100a);
+    border: 1px solid rgba(255, 212, 59, 0.3);
+    border-radius: 16px;
+    padding: 24px 20px;
+    margin-top: 12px;
+}
+
+.future-box strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #ffe9a0;
+}
+
+.future-box .note {
+    color: #b8a87a;
+    font-size: 14px;
+}
+
+/* Футер */
 footer {
     text-align: center;
-    padding: 45px 20px;
-    color: #7182a8;
+    padding: 36px 20px 48px;
+    color: #5a6b8f;
+    font-size: 14px;
+    border-top: 1px solid rgba(38, 56, 95, 0.4);
+}
+
+footer a {
+    color: #7a90c0;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #a8c0f0;
+}
+
+/* Плавный скролл к якорям */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Отступ под sticky nav при якорях */
+[id] {
+    scroll-margin-top: 90px;
 }
 </style>
 </head>
-
 <body>
 
-<nav>
-    <a href="index.html">🏠 Главная</a>
-    <a href="index.html#rules">📖 Правила</a>
-    <a href="index.html#games">🎮 Игры</a>
-    <a href="index.html#rating">🏆 Топ</a>
-    <a href="index.html#wipes">🗓️ Вайпы</a>
-    <a href="hall-of-fame.html">🏛️ Музей Ball Games</a>
-    <a href="versions.html">📂 Архив версий</a>
-</nav>
+<div class="nav-wrap">
+    <nav class="main-nav">
+        <a href="https://ball-games-wine.vercel.app/index.html" class="external">🏠 Главная</a>
+        <a href="https://ball-games-wine.vercel.app/hall-of-fame.html" class="external">🏛️ Музей</a>
+        <a href="https://ball-games-wine.vercel.app/test.html" class="external">⚠️ Тест</a>
+        <a href="versions.html">📂 Архив</a>
+    </nav>
+
+    <nav class="archive-nav">
+        <a href="#alpha">🏐 Alpha</a>
+        <a href="#epoch-1">🔥 1.X</a>
+        <a href="#epoch-2">🥮 2.X</a>
+        <a href="#epoch-3">⚾ 3.X</a>
+        <a href="#epoch-4">⚽ 4.X</a>
+        <a href="#future">🔮 Будущее</a>
+        <a href="#legend">📋 Обозначения</a>
+    </nav>
+</div>
 
 <section class="hero">
     <h1>📂 Архив версий Ball Games</h1>
-    <p>Полная история развития Ball Games</p>
+    <p>Полная история развития проекта — от первой альфы до сегодняшнего дня</p>
 </section>
 
 <div class="container">
 
-    <div class="legend">
-        <span>🔴 Релиз</span>
-        <span>🟣 Бета</span>
-        <span>🟡 Снапшот</span>
-        <span>🔵 Alpha</span>
-        <span>🟢 Version</span>
+    <div class="legend" id="legend">
+        <span>🔵 Альфа — первая проба идеи в игре</span>
+        <span>🟡 Снапшот — быстрый тест одной механики</span>
+        <span>🟣 Бета — почти готовая версия на проверке</span>
+        <span>🔴 Релиз — стабильная версия для всех</span>
+        <span>⚪ Ревизия — техническое обновление (сайт, формат версий)</span>
     </div>
 
-    <div class="current">
-        Текущая версия
-        <strong>Ball Games 3.7 🔴</strong>
-        <div class="note">
-            Релиз. добавлены достижения, правила ремейков, и несколько титулов.
+    <div class="current-grid">
+        <div class="current">
+            <div class="label">Текущая версия</div>
+            <strong>Ball Games 3.8 🔴</strong>
+            <div class="note">Релиз. «Перехват» и «Рикошет». Кланы перенесены на потом.</div>
+        </div>
+        <div class="current">
+            <div class="label">Тестовая версия</div>
+            <strong>Ball Games 4.0001.1 🟡</strong>
+            <div class="note">На тесте: система кланов и союзов, правки администрации.</div>
         </div>
     </div>
- <div class="current">
-        Тестоваяи версия 
-        <strong>Ball Games 3.0003.8 🟡</strong>
-        <div class="note">
-       Добавлены правила кланов и союзов.
-        </div>
+
+    <!-- ==================== ALPHA ==================== -->
+    <div class="epoch special" id="alpha">
+        <div class="epoch-badge"><span class="icon">🏐</span> Alpha Version</div>
     </div>
-
-    <!-- ==================== РАННИЕ ВЕРСИИ ==================== -->
-
-    <h2>🏐 Alpha Version</h2>
 
     <details class="early version">
         <summary>Ball Games Alpha 🔵</summary>
         <div class="content">
-            Это самая первая версия игры, когда у неё ещё не было
-            современного названия.<br><br>
-
-            В игре участвовало 5 игроков. Победитель КМН придумывал
-            игры для остальных участников.<br><br>
-
-            Главная идея была похожа на формат соревнования:
-            в каждой игре должен был выбывать один игрок.
+            Это самая первая версия игры, когда у неё ещё не было современного названия.<br><br>
+            В игре участвовало 5 игроков. Победитель КНБ придумывал игры для остальных участников.<br><br>
+            Главная идея была похожа на формат соревнования: в каждой игре должен был выбывать один игрок.
         </div>
     </details>
-    <h2>🔥 Эпоха 1.0</h2>
-    
-<h2>🐦‍🔥 Версия 1.X </h2>
+
+    <!-- ==================== ЭПОХА 1 ==================== -->
+    <div class="epoch" id="epoch-1">
+        <div class="epoch-badge"><span class="icon">🔥</span> Эпоха 1.X</div>
+    </div>
+
+    <div class="version-group">🐦‍🔥 Версия 1.X</div>
+
     <details class="release version">
         <summary>1.0 🔴 — Первая полноценная версия</summary>
         <div class="content">
             Ball Games начинает становиться похожей на современную игру.<br><br>
-
             Появились основные игры с мячом и первые способности.
             Игроки всё ещё могли придумывать дополнительные игры.
         </div>
@@ -284,11 +480,8 @@ footer {
     <details class="release version">
         <summary>1.10 🔴 — Появилось название Ball Games</summary>
         <div class="content">
-            Именно в этой версии у игры появилось название
-            <strong>Ball Games</strong>.<br><br>
-
-            Проект получил своё официальное название и продолжил
-            развиваться как отдельная игра.
+            Именно в этой версии у игры появилось название <strong>Ball Games</strong>.<br><br>
+            Проект получил своё официальное название и продолжил развиваться как отдельная игра.
         </div>
     </details>
 
@@ -296,70 +489,71 @@ footer {
         <summary>1.20 🟣 — Новые титулы</summary>
         <div class="content">
             В этой версии появилось много новых титулов.<br><br>
-
-            Система титулов стала значительно разнообразнее,
-            а у игроков появилось больше вариантов.
+            Система титулов стала значительно разнообразнее, а у игроков появилось больше вариантов.
         </div>
     </details>
 
+    <!-- ==================== ЭПОХА 2 ==================== -->
+    <div class="epoch" id="epoch-2">
+        <div class="epoch-badge"><span class="icon">🥮</span> Эпоха 2.X</div>
+    </div>
 
-    <!-- ==================== 2.X ==================== -->
-
-    <h2>🔥 Эпоха 2.X</h2>
-
-    <h2>🥮 Версия 2.0</h2>
+    <div class="version-group">🥮 Версии 2.X</div>
 
     <details class="release version">
         <summary>2.0 🔴 — Легендарная версия</summary>
         <div class="content">
             Одна из самых важных версий в истории Ball Games.<br><br>
-
-            Игра получила структуру, которая стала основой для
-            дальнейшего развития проекта.<br><br>
-
-            В этой эпохе появились и закрепились многие элементы,
-            которые впоследствии стали частью современной Ball Games.
+            Игра получила структуру, которая стала основой для дальнейшего развития проекта.<br><br>
+            В этой эпохе появились и закрепились многие элементы, которые впоследствии стали частью современной Ball Games.
         </div>
     </details>
 
     <details class="release version">
-        <summary>2.10 🟣 — Модерация</summary>
+        <summary>2.1 🔴 — Модерация</summary>
         <div class="content">
-            В Ball Games появились системы <strong>мута</strong>
-            и <strong>бана</strong>.<br><br>
-
-            Это стало началом развития отдельной системы
-            модерации проекта.
+            В Ball Games появились системы <strong>мута</strong> и <strong>бана</strong>.<br><br>
+            Это стало началом развития отдельной системы модерации проекта.
         </div>
     </details>
 
     <details class="release version">
-        <summary>2.20 🟣 — Изменение способок</summary>
+        <summary>2.2 🔴 — Изменение способок</summary>
         <div class="content">
-            Из системы способок было убрано
-            <strong>«Уворачивание»</strong> из финальной игры.
+            Из системы способок было убрано <strong>«Уворачивание»</strong> из финальной игры.
         </div>
     </details>
 
+    <!-- ==================== ЭПОХА 3 ==================== -->
+    <div class="epoch" id="epoch-3">
+        <div class="epoch-badge"><span class="icon">⚾</span> Эпоха 3.X</div>
+    </div>
 
-    <!-- ==================== 3.0 ==================== -->
-<h2>⚾ Эпоха 3.X</h2>
-    <h2>🚀 Версия 3.0</h2>
+    <div class="version-group">🚀 Версия 3.0</div>
 
     <details class="release version">
         <summary>3.0 🔴 — Начало современной эпохи</summary>
         <div class="content">
             Ball Games переходит к современной системе развития.<br><br>
-
-            Начинается новый этап развития способок, титулов,
-            рейтинга и сайта.
+            Начинается новый этап развития способок, титулов, рейтинга и сайта.
         </div>
     </details>
 
     <details class="beta version">
         <summary>3.01 🟣 — Система титулов</summary>
         <div class="content">
-            Начались изменения и уточнения системы титулов.
+            Начались изменения и уточнения системы титулов.<br><br>
+            Добавлены эти титулы:<br><br>
+            🏆 <b>50 побед</b><br>
+            🔥 Легенда / ⚔️ Избранный<br><br>
+            🏆 <b>100 побед</b><br>
+            🏆 Мастер Мяча / 🌟 Властелин Игр<br><br>
+            🏆 <b>200 побед</b><br>
+            👑 Повелитель Игр / 💀 Бессмертный<br><br>
+            🏆 <b>500 побед</b><br>
+            ⚡ Верховный Игрок / 🔱 Абсолют<br><br>
+            🏆 <b>1000 побед</b><br>
+            🌟 Всемогущий / 👑 Бог Ball Games
         </div>
     </details>
 
@@ -370,57 +564,22 @@ footer {
         </div>
     </details>
 
-    <details class="beta version">
-    <summary>3.01 🟣 — Система титулов</summary>
-    <div class="content">
-        Начались изменения и уточнения системы титулов.
-        добавлены эти титулы:
-
-        <br><br>
-        🏆 <b>50 побед</b><br>
-        🔥 Легенда / ⚔️ Избранный
-
-        <br><br>
-        🏆 <b>100 побед</b><br>
-        🏆 Мастер Мяча / 🌟 Властелин Игр
-
-        <br><br>
-        🏆 <b>200 побед</b><br>
-        👑 Повелитель Игр / 💀 Бессмертный
-
-        <br><br>
-        🏆 <b>500 побед</b><br>
-        ⚡ Верховный Игрок / 🔱 Абсолют
-
-        <br><br>
-        🏆 <b>1000 побед</b><br>
-        🌟 Всемогущий / 👑 Бог Ball Games
-    </div>
-    </details>
-
     <details class="snapshot version">
-    <summary>3.0003 🟡 — Доработка способок</summary>
-    <div class="content">
-        Дополнительное уточнение работы общих расходуемых способок.
-
-        <br><br>
-        🧪 Начинается тестирование новых способностей:
-
-        <br><br>
-        🔄 <b>20 побед — Возврат</b><br>
-        🪄 <b>30 побед — Телепорт</b><br>
-        🎯 <b>40 побед — Точный бросок</b>
-
-        <br><br>
-        Способности проходят тестирование и настройку. Возможны изменения их механики и баланса.
-    </div>
+        <summary>3.0003 🟡 — Доработка способок</summary>
+        <div class="content">
+            Дополнительное уточнение работы общих расходуемых способок.<br><br>
+            🧪 Начинается тестирование новых способностей:<br><br>
+            🔄 <b>20 побед — Возврат</b><br>
+            🪄 <b>30 побед — Телепорт</b><br>
+            🎯 <b>40 побед — Точный бросок</b><br><br>
+            Способности проходят тестирование и настройку. Возможны изменения их механики и баланса.
+        </div>
     </details>
 
     <details class="beta version">
         <summary>3.04 🟣 — Аптечка</summary>
         <div class="content">
-            Аптечка стала общим расходуемым ресурсом матча
-            и доступна начиная с 5 побед.
+            Аптечка стала общим расходуемым ресурсом матча и доступна начиная с 5 побед.
         </div>
     </details>
 
@@ -438,16 +597,13 @@ footer {
         </div>
     </details>
 
-
-    <!-- ==================== 3.1 ==================== -->
-
-    <h2>🗓️ Версия 3.1 — Сезоны</h2>
+    <!-- 3.1 -->
+    <div class="version-group" id="v-3-1">🗓️ Версия 3.1 — Сезоны</div>
 
     <details class="release version">
         <summary>3.1 🔴 — Сезонная система</summary>
         <div class="content">
-            В Ball Games появляется полноценная система сезонов
-            и глобальных вайпов.
+            В Ball Games появляется полноценная система сезонов и глобальных вайпов.
         </div>
     </details>
 
@@ -462,18 +618,14 @@ footer {
         <summary>3.111 🟡 — Даты вайпов</summary>
         <div class="content">
             Определены даты глобальных вайпов:<br><br>
-            1 июня<br>
-            1 сентября<br>
-            1 декабря<br>
-            1 марта
+            1 июня · 1 сентября · 1 декабря · 1 марта
         </div>
     </details>
 
     <details class="beta version">
         <summary>3.12 🟣 — Вайп-день</summary>
         <div class="content">
-            В день глобального вайпа появляется специальный бонус
-            к победам.
+            В день глобального вайпа появляется специальный бонус к победам.
         </div>
     </details>
 
@@ -522,15 +674,12 @@ footer {
     <details class="beta version">
         <summary>3.16 🟣 — Неактивность игроков</summary>
         <div class="content">
-            Появилась идея убирать игрока из топа,
-            если его количество побед не менялось 45 дней.
+            Появилась идея убирать игрока из топа, если его количество побед не менялось 45 дней.
         </div>
     </details>
 
-
-    <!-- ==================== 3.2 ==================== -->
-
-    <h2>🏆 Версия 3.2 — Рейтинг</h2>
+    <!-- 3.2 -->
+    <div class="version-group" id="v-3-2">🏆 Версия 3.2 — Рейтинг</div>
 
     <details class="release version">
         <summary>3.2 🔴 — Рейтинг Ball Games</summary>
@@ -543,13 +692,7 @@ footer {
         <summary>3.21 🟣 — Уровни рейтинга</summary>
         <div class="content">
             Появились уровни:<br><br>
-
-            💎 Алмазный<br>
-            🥇 Золотой<br>
-            🥈 Серебряный<br>
-            🥉 Бронзовый<br>
-            🪵 Деревянный<br>
-            🌑 Теневой
+            💎 Алмазный · 🥇 Золотой · 🥈 Серебряный · 🥉 Бронзовый · 🪵 Деревянный · 🌑 Теневой
         </div>
     </details>
 
@@ -581,10 +724,8 @@ footer {
         </div>
     </details>
 
-
-    <!-- ==================== 3.3 ==================== -->
-
-    <h2>🎮 Версия 3.3 — Новые игры</h2>
+    <!-- 3.3 -->
+    <div class="version-group" id="v-3-3">🎮 Версия 3.3 — Новые игры</div>
 
     <details class="release version">
         <summary>3.3 🔴 — Новые игры</summary>
@@ -596,8 +737,7 @@ footer {
     <details class="beta version">
         <summary>3.31 🟣 — «Цель»</summary>
         <div class="content">
-            В Ball Games появляется новая игра
-            <strong>«Цель»</strong>.
+            В Ball Games появляется новая игра <strong>«Цель»</strong>.
         </div>
     </details>
 
@@ -615,10 +755,8 @@ footer {
         </div>
     </details>
 
-
-    <!-- ==================== 3.4 ==================== -->
-
-    <h2>🌐 Версия 3.4 — Развитие сайта</h2>
+    <!-- 3.4 -->
+    <div class="version-group" id="v-3-4">🌐 Версия 3.4 — Развитие сайта</div>
 
     <details class="release version">
         <summary>3.4 🔴 — Большое обновление сайта</summary>
@@ -631,18 +769,14 @@ footer {
         <summary>3.41 🟣 — Структура сайта</summary>
         <div class="content">
             Основные разделы сайта:<br><br>
-            📖 Правила<br>
-            🎮 Игры<br>
-            🏆 Топ<br>
-            🗓️ Вайпы
+            📖 Правила · 🎮 Игры · 🏆 Топ · 🗓️ Вайпы
         </div>
     </details>
 
     <details class="beta version">
         <summary>3.42 🟣 — Музей Ball Games</summary>
         <div class="content">
-            Создан отдельный исторический раздел
-            <strong>«🏛️ Музей Ball Games»</strong>.
+            Создан отдельный исторический раздел <strong>«🏛️ Музей Ball Games»</strong>.
         </div>
     </details>
 
@@ -681,24 +815,20 @@ footer {
         </div>
     </details>
 
-
-    <!-- ==================== 3.5 ==================== -->
-
-    <h2>📱 Версия 3.5 — Ball Games Mobile</h2>
+    <!-- 3.5 -->
+    <div class="version-group" id="v-3-5">📱 Версия 3.5 — Ball Games Mobile</div>
 
     <details class="release version">
         <summary>3.5 🔴 — Ball Games выходит за пределы сайта</summary>
         <div class="content">
-            Ball Games начинает развиваться не только как сайт,
-            но и как отдельный цифровой проект.
+            Ball Games начинает развиваться не только как сайт, но и как отдельный цифровой проект.
         </div>
     </details>
 
     <details class="beta version">
         <summary>3.51 🟣 — Ball Games Mobile</summary>
         <div class="content">
-            Появилась идея отдельного мобильного приложения
-            Ball Games.
+            Появилась идея отдельного мобильного приложения Ball Games.
         </div>
     </details>
 
@@ -712,8 +842,7 @@ footer {
     <details class="beta version">
         <summary>3.52 🟣 — Разделение сайта и приложения</summary>
         <div class="content">
-            Уточнено, что мобильное приложение не должно напрямую
-            использовать рейтинг реального сайта.
+            Уточнено, что мобильное приложение не должно напрямую использовать рейтинг реального сайта.
         </div>
     </details>
 
@@ -738,314 +867,249 @@ footer {
         </div>
     </details>
 
-
-    <!-- ==================== 3.6 ==================== -->
-
-    <h2>🚀 Версия 3.6</h2>
+    <!-- 3.6 -->
+    <div class="version-group" id="v-3-6">🚀 Версия 3.6</div>
 
     <details class="release version">
-    <summary>3.6 🔴 — Бонусы на день рождения</summary>
-    <div class="content">
-        В Ball Games добавлена новая система бонусов на день рождения.
-
-        🎁 Дополнительная способность
-        Игрок получает одну дополнительную способность, действующую только в день рождения.
-
-        🎂 Праздничный титул
-        Добавлены временные титулы «Именинник» и «Именинница».
-
-        🏆 Подарочный титул
-        Можно навсегда выбрать титул за 10, 20 или 30 побед независимо от своего прогресса.
-
-        🔥 Двойные победы
-        В день рождения за каждую победу начисляется ×2 победы.
-
-        🎉 Бонусы доступны каждому игроку один раз в год.
-    </div>
+        <summary>3.6 🔴 — Бонусы на день рождения</summary>
+        <div class="content">
+            В Ball Games добавлена новая система бонусов на день рождения.<br><br>
+            🎁 <strong>Дополнительная способность</strong> — игрок получает одну дополнительную способность, действующую только в день рождения.<br><br>
+            🎂 <strong>Праздничный титул</strong> — временные титулы «Именинник» и «Именинница».<br><br>
+            🏆 <strong>Подарочный титул</strong> — можно навсегда выбрать титул за 10, 20 или 30 побед независимо от своего прогресса.<br><br>
+            🔥 <strong>Двойные победы</strong> — в день рождения за каждую победу начисляется ×2.<br><br>
+            🎉 Бонусы доступны каждому игроку один раз в год.
+        </div>
     </details>
 
     <details class="beta version">
         <summary>3.61 🟣 — Архив версий</summary>
         <div class="content">
-            Добавляется отдельная страница
-            <strong>«📂 Архив версий Ball Games»</strong>.<br><br>
-
-            Архив собирает историю развития проекта
-            начиная с самых первых версий.
+            Добавляется отдельная страница <strong>«📂 Архив версий Ball Games»</strong>.<br><br>
+            Архив собирает историю развития проекта начиная с самых первых версий.
         </div>
     </details>
 
-    
     <details class="snapshot version">
-    <summary>3.615 🟡 — Замена игры «Цель» </summary>
-    <div class="content">
-        Начинается постепенная замена игры «Цель» на новую механику.<br><br>
-        Сейчас идёт тестирование альтернативного режима: старые матчи с «Целью» ещё доступны, но новые будут создаваться уже по новым правилам.<br><br>
-        Разработчики собирают отзывы игроков, чтобы решить, как лучше внедрить новую игру.
-    </div>
-</details>
-
-    <details class="snapshot version">
-    <summary>3.618 🟡 — Замена «Цели» на «Мяч‑ловушку» </summary>
-    <div class="content">
-        «Цель» уходит — вместо неё пробуем «Мяч‑ловушку».<br><br>
-        Теперь в игре появляются «опасные» мячи: их кидают соперники, чтобы выбить тебя из раунда.<br><br>
-        Твоя задача — уворачиваться и при этом попадать своим мячом в мишень. Если «опасный» мяч коснётся тебя — ты выбываешь,<br><br>
-       A если в тот момент когда в тебя летит ты попадаешь в мишень, то тот ведущий который кидал в тебя мяч - выбывает. <br><br>
-            Так что тут важна не только меткость, но и реакция: нужно следить, откуда летит мяч, и вовремя уходить.
-</div>
+        <summary>3.615 🟡 — Замена игры «Цель»</summary>
+        <div class="content">
+            Начинается постепенная замена игры «Цель» на новую механику.<br><br>
+            Сейчас идёт тестирование альтернативного режима: старые матчи с «Целью» ещё доступны, но новые будут создаваться уже по новым правилам.<br><br>
+            Разработчики собирают отзывы игроков, чтобы решить, как лучше внедрить новую игру.
+        </div>
     </details>
 
-<details class="early version">
-    <summary>3.620 🔵 — Новая система нумерации</summary>
-    <div class="content">
-        С этой версии мы вводим новую систему обозначений, чтобы всем было понятно, где альфа, где снапшот, а где бета.<br><br>
+    <details class="snapshot version">
+        <summary>3.618 🟡 — Замена «Цели» на «Мяч‑ловушку»</summary>
+        <div class="content">
+            «Цель» уходит — вместо неё пробуем «Мяч‑ловушку».<br><br>
+            Теперь в игре появляются «опасные» мячи: их кидают соперники, чтобы выбить тебя из раунда.<br><br>
+            Твоя задача — уворачиваться и при этом попадать своим мячом в мишень. Если «опасный» мяч коснётся тебя — ты выбываешь.<br><br>
+            А если в тот момент, когда в тебя летит мяч, ты попадаешь в мишень, то тот ведущий, который кидал в тебя мяч, выбывает.<br><br>
+            Здесь важна не только меткость, но и реакция: нужно следить, откуда летит мяч, и вовремя уходить.
+        </div>
+    </details>
 
-        <strong>• Альфы:</strong> формат x.xxx (например, 3.621, 3.625) — самые ранние версии, где пробуем самые смелые идеи.<br>
-        <strong>• Снапшоты:</strong> формат x.xxxx (например, 3.6201, 3.6215) — быстрые тесты отдельных механик.<br>
-        <strong>• Беты и релизы:</strong> остаются в формате x.x и x.xx.<br><br>
-</div>
-</details>
-        
-        <details class="snapshot version">
-    <summary>3.6258 🟡 — Удаление игры "Мяч-ловушка" </summary>
-    <div class="content">
-        Мяч-ловушка не понравилась пользователем <br><br>
-        Скоро Разработчики будут думать над новыми играми.
-    </div>
-        </details>
-<details class="early version">
-    <summary>3.002 🔵 — Обновлена система нумерации</summary>
-    <div class="content">
-        🧪 <strong>BALL GAMES — ALPHA 3.002</strong><br><br>
+    <details class="revision version">
+        <summary>⚪ Ревизия 3.620 — Новая система нумерации</summary>
+        <div class="content">
+            Техническое обновление: вводим понятные обозначения стадий разработки.<br><br>
+            <strong>• Альфа:</strong> формат x.xxx (например, 3.621) — первая проба идеи в игре.<br>
+            <strong>• Снапшот:</strong> формат x.xxxx (например, 3.6201) — быстрый тест одной механики.<br>
+            <strong>• Бета и релиз:</strong> форматы x.xx и x.x — проверка перед выходом и стабильная версия.
+        </div>
+    </details>
 
-        Вышла новая Alpha-версия Ball Games — <strong>3.002</strong>!<br><br>
+    <details class="snapshot version">
+        <summary>3.6258 🟡 — Удаление игры «Мяч-ловушка»</summary>
+        <div class="content">
+            Мяч-ловушка не понравилась пользователям.<br><br>
+            Скоро разработчики будут думать над новыми играми.
+        </div>
+    </details>
 
-        🔢 <strong>Изменение системы версий</strong><br><br>
+    <details class="revision version">
+        <summary>⚪ Ревизия 3.002 — Обновлён формат версий</summary>
+        <div class="content">
+            Техническое обновление схемы номеров версий (не меняет правила игры).<br><br>
+            🔢 Для разных стадий теперь свои форматы:<br><br>
+            🔵 Альфа — <strong>a.xxx</strong><br>
+            🟣 Бета — <strong>a.xx.y</strong><br>
+            🟡 Снапшот — <strong>a.xxxx.y</strong><br>
+            🔴 Релиз — <strong>a.y</strong><br>
+            🌍 Глобальная эпоха — <strong>a.z</strong><br><br>
+            Где <strong>a</strong> — номер глобальной версии. Так проще отличать стадию разработки.
+        </div>
+    </details>
 
-        В Alpha 3.002 обновлена система нумерации версий Ball Games.<br><br>
-
-        Теперь для разных стадий разработки используются отдельные форматы:<br><br>
-
-        🧪 Alpha — <strong>a.xxx</strong><br>
-        🧪 Beta — <strong>a.xx.y</strong><br>
-        📸 Snapshot — <strong>a.xxxx.y</strong><br>
-        🚀 Release — <strong>a.y</strong><br>
-        🌍 Глобальная обнова — <strong>a.z</strong><br><br>
-
-        Где <strong>a</strong> — номер глобальной версии.<br><br>
-
-        А после завершения глобальной версии система переходит к следующему номеру.<br><br>
-
-        Это изменение сделано для того, чтобы версии Ball Games было проще различать
-        и чтобы для каждого этапа разработки был свой понятный формат.<br><br>
-
-        🧪 <strong>Ball Games Alpha 3.003</strong> — новая система версий уже действует.
-    </div>
-</details>
-<!-- ==================== 3.7 ==================== -->
-
-    <h2>🚀 Версия 3.7</h2>
+    <!-- 3.7 -->
+    <div class="version-group" id="v-3-7">🚀 Версия 3.7</div>
 
     <details class="beta version">
-    <summary>3.01.7 🟣 — Карточки игроков и система достижений</summary>
-    <div class="content">
-        Вышла новая бета Ball Games.
-
-        <br><br>🏆 <strong>Карточки игроков</strong><br>
-        Добавлена возможность просмотра профиля игрока непосредственно из таблицы лидеров.
-
-        <br><br>🏅 <strong>Система достижений</strong><br>
-        Добавлена система достижений. На текущем этапе функция находится в раннем доступе и продолжает дорабатываться.
-
-        <br><br>💰 <strong>Система приобретения титулов</strong><br>
-        Система практически полностью готова. Стоимость собственного титула составляет <strong>30 ₽</strong>, последующая смена титула осуществляется бесплатно.
-
-        <br><br>🔧 <strong>Дальнейшие улучшения</strong><br>
-        В следующих обновлениях планируется дальнейшее улучшение и доработка новых функций Ball Games.
-    </div>
+        <summary>3.01.7 🟣 — Карточки игроков и система достижений</summary>
+        <div class="content">
+            Вышла новая бета Ball Games.<br><br>
+            🏆 <strong>Карточки игроков</strong><br>
+            Добавлена возможность просмотра профиля игрока непосредственно из таблицы лидеров.<br><br>
+            🏅 <strong>Система достижений</strong><br>
+            Добавлена система достижений. На текущем этапе функция находится в раннем доступе и продолжает дорабатываться.<br><br>
+            💰 <strong>Система приобретения титулов</strong><br>
+            Система практически полностью готова. Стоимость собственного титула составляет <strong>30 ₽</strong>, последующая смена титула — бесплатно.<br><br>
+            🔧 <strong>Дальнейшие улучшения</strong><br>
+            В следующих обновлениях планируется дальнейшее улучшение и доработка новых функций Ball Games.
+        </div>
     </details>
-       <details class="revision version">
-    <summary>⚪ Revision — Тестовый сайт Ball Games</summary>
-    <div class="content">
-        Вышел новый тестовый сайт Ball Games.
 
-        <br><br>🧪 <strong>Тестовый сайт</strong><br>
-        Теперь новые функции, изменения и обновления Ball Games сначала будут проходить тестирование на отдельном тестовом сайте.
+    <details class="revision version">
+        <summary>⚪ Ревизия — Тестовый сайт Ball Games</summary>
+        <div class="content">
+            Техническое обновление инфраструктуры проекта (не изменение игровых правил).<br><br>
+            🧪 <strong>Тестовый сайт</strong><br>
+            Новые функции, изменения и обновления сначала проходят проверку на отдельном тестовом сайте.<br><br>
+            🔧 <strong>Зачем это нужно</strong><br>
+            На тестовом сайте проверяют новые возможности, исправляют ошибки и дорабатывают функции до переноса на основной сайт.<br><br>
+            🌐 <strong>Перенос</strong><br>
+            После успешного тестирования изменения попадают на основной сайт <strong>Ball Games Official</strong>.<br><br>
+            ⚠️ Тестовый сайт может содержать незавершённые функции и экспериментальные правки — это нормально для ревизии.
+        </div>
+    </details>
 
-        <br><br>🔧 <strong>Тестирование функций</strong><br>
-        На тестовом сайте будут проверяться новые возможности, исправляться ошибки и дорабатываться функции перед их добавлением на основной сайт.
-
-        <br><br>🌐 <strong>Перенос на основной сайт</strong><br>
-        После успешного завершения тестирования готовые изменения будут переноситься на основной сайт <strong>Ball Games Official</strong>.
-
-        <br><br>⚠️ <strong>Важно</strong><br>
-        Тестовый сайт может содержать ошибки, незавершённые функции и экспериментальные изменения, которые ещё не готовы для основного сайта.
-    </div>
-       </details>
     <details class="snapshot version">
-    <summary>3.0001.7 🟡 — Улучшаем систему наказаний</summary>
-    <div class="content">
-        В новой снапшот-версии улучшена система наказаний на сайте.<br><br>
-        
-        Исправлены ошибки, связанные с мутом и баном игроков.<br><br>
-        
-        Теперь система наказаний работает стабильнее, а некоторые ранее обнаруженные баги были исправлены.<br><br>
-        
-        ⚠️ Это снапшот-версия, поэтому ошибки всё ещё могут присутствовать.
-    </div>
+        <summary>3.0001.7 🟡 — Улучшаем систему наказаний</summary>
+        <div class="content">
+            В новой снапшот-версии улучшена система наказаний на сайте.<br><br>
+            Исправлены ошибки, связанные с мутом и баном игроков.<br><br>
+            Теперь система наказаний работает стабильнее, а некоторые ранее обнаруженные баги были исправлены.<br><br>
+            ⚠️ Это снапшот-версия, поэтому ошибки всё ещё могут присутствовать.
+        </div>
     </details>
+
     <details class="snapshot version">
-    <summary>3.0002.7 🟡 — Добавлен раздел «Ремейки»</summary>
-    <div class="content">
-        В новой снапшот-версии на сайте появился новый раздел «Ремейки».<br><br>
-        
-        В нём собраны правила для создания фан-сайтов и ремейков Ball Games.<br><br>
-        
-        Раздел предназначен для тех, кто хочет создать свою версию Ball Games, сохраняя связь с оригиналом.<br><br>
-        
-        ⚠️ Пока что раздел выглядит не очень красиво и может быть неудобным в использовании. В будущем его оформление и удобство будут улучшаться.<br><br>
-        
-        ⚠️ Это снапшот-версия, поэтому ошибки всё ещё могут присутствовать.
-    </div>
+        <summary>3.0002.7 🟡 — Добавлен раздел «Ремейки»</summary>
+        <div class="content">
+            В новой снапшот-версии на сайте появился новый раздел «Ремейки».<br><br>
+            В нём собраны правила для создания фан-сайтов и ремейков Ball Games.<br><br>
+            Раздел предназначен для тех, кто хочет создать свою версию Ball Games, сохраняя связь с оригиналом.<br><br>
+            ⚠️ Пока что раздел выглядит не очень красиво и может быть неудобным в использовании. В будущем его оформление будет улучшаться.
+        </div>
     </details>
+
     <details class="beta version">
-    <summary>3.02.7 🟣 — Раздел «Ремейки» и обновление титулов</summary>
-    <div class="content">
-        Вышла новая бета Ball Games.
-
-        <br><br>🏗️ <strong>Новый раздел «Ремейки»</strong><br>
-        В новой бета-версии появился раздел «Ремейки». В нём собраны правила создания фан-сайтов и ремейков Ball Games.
-
-        Раздел предназначен для тех, кто хочет создать собственную версию Ball Games, сохраняя связь с оригиналом.
-
-        По сравнению с предыдущим снапшотом раздел стал более подробным: информация расширена, а правила создания фан-сайтов и ремейков описаны более детально и понятно.
-
-        <br><br>🎖️ <strong>Обновление раздела «Титулы»</strong><br>
-        Титулы разделены на две категории: «Титулы за победы» и «Титулы за достижения». В категории титулов за достижения добавлен подраздел «Ремейки» с пятью уровнями титулов — от «Начинающего ремейкера» до «Creator BG». Предусмотрена возможность добавления новых категорий в будущем.
-
-        <br><br>🔄 <strong>Сохранение титулов</strong><br>
-        Уточнено описание системы вайпов: все титулы сохраняются после вайпа.
-
-        <br><br>🔧 <strong>Дальнейшие улучшения</strong><br>
-        В следующих обновлениях планируется дальнейшее улучшение и доработка Ball Games.
-    </div>
+        <summary>3.02.7 🟣 — Раздел «Ремейки» и обновление титулов</summary>
+        <div class="content">
+            Вышла новая бета Ball Games.<br><br>
+            🏗️ <strong>Новый раздел «Ремейки»</strong><br>
+            В новой бета-версии появился раздел «Ремейки» с правилами создания фан-сайтов и ремейков Ball Games.<br><br>
+            По сравнению с предыдущим снапшотом раздел стал более подробным: информация расширена, правила описаны детальнее.<br><br>
+            🎖️ <strong>Обновление раздела «Титулы»</strong><br>
+            Титулы разделены на две категории: «Титулы за победы» и «Титулы за достижения». В категории достижений добавлен подраздел «Ремейки» с пятью уровнями — от «Начинающего ремейкера» до «Creator BG».<br><br>
+            🔄 <strong>Сохранение титулов</strong><br>
+            Уточнено описание системы вайпов: все титулы сохраняются после вайпа.
+        </div>
     </details>
+
     <details class="release version">
-    <summary>3.7 🔴 — Карточки игроков и достижения</summary>
-    <div class="content">
-        Вышел новый релиз Ball Games 3.7!
-
-        👤 Карточки игроков
-        Добавлена возможность просматривать карточки игроков из таблицы лидеров.
-
-        🏆 Система достижений
-        Добавлена система достижений за игровые успехи.
-
-        🎖️ Система титулов
-        Титулы разделены на категории: за победы и за достижения. Добавлено пять уровней титулов для создателей ремейков.
-
-        🏗️ Раздел «Ремейки»
-        Расширен раздел с правилами создания ремейков Ball Games.
-
-        🔧 Итог
-        Обновление направлено на развитие сообщества, системы достижений и титулов, а также на поддержку создателей ремейков.
-    </div>
+        <summary>3.7 🔴 — Карточки игроков и достижения</summary>
+        <div class="content">
+            Вышел новый релиз Ball Games 3.7!<br><br>
+            👤 <strong>Карточки игроков</strong> — возможность просматривать карточки игроков из таблицы лидеров.<br><br>
+            🏆 <strong>Система достижений</strong> — достижения за игровые успехи.<br><br>
+            🎖️ <strong>Система титулов</strong> — титулы разделены на категории: за победы и за достижения. Добавлено пять уровней титулов для создателей ремейков.<br><br>
+            🏗️ <strong>Раздел «Ремейки»</strong> — расширен раздел с правилами создания ремейков Ball Games.<br><br>
+            🔧 Обновление направлено на развитие сообщества, системы достижений и титулов, а также на поддержку создателей ремейков.
+        </div>
     </details>
 
-
-    <h2>🚀 Версия 3.8</h2>
-
-
+    <!-- 3.8 -->
+    <div class="version-group" id="v-3-8">🚀 Версия 3.8</div>
 
     <details class="snapshot version">
-<summary>3.0001.8 🟡 — Добавлена способность «Перехват»</summary>
-<div class="content">
-В новой снапшот-версии игры добавлена новая способность «Перехват», доступная с 35 побед.<br><br>
-
-⚠️ Это первая версия способности, поэтому она может быть доработана не до конца и в дальнейшем улучшена.
-</div>
+        <summary>3.0001.8 🟡 — Добавлена способность «Перехват»</summary>
+        <div class="content">
+            В новой снапшот-версии добавлена способность «Перехват», доступная с 35 побед.<br><br>
+            ⚠️ Это первая версия способности — она может быть доработана в дальнейшем.
+        </div>
     </details>
+
     <details class="snapshot version">
-    <summary>3.0002.8 🟡 — «Точный бросок» заменён на «Рикошет»</summary>
-    <div class="content">
-        В Ball Games способность «Точный бросок» заменена на новую способность «Рикошет», которая открывается после достижения 40 побед.<br><br>
-
-        Также в список достижений добавлено новое достижение «Рикошет», связанное с этой способностью.<br><br>
-
-        ⚙️ В будущем способность «Рикошет» может получить изменения, улучшения и дополнительные механики.
-    </div>
+        <summary>3.0002.8 🟡 — «Точный бросок» заменён на «Рикошет»</summary>
+        <div class="content">
+            Способность «Точный бросок» заменена на новую способность «Рикошет» (40 побед).<br><br>
+            Также в список достижений добавлено новое достижение «Рикошет».<br><br>
+            ⚙️ В будущем способность может получить изменения и дополнительные механики.
+        </div>
     </details>
+
     <details class="snapshot version">
-  <summary>3.0003.8 🟡 — Добавлена система кланов и союзов</summary>
-  <div class="content">
-    Добавлен новый раздел «Кланы», позволяющий игрокам создавать собственные кланы и объединяться в союзы.
-
-    <br><br>Добавлены клановые способности, включая общую «Клановую аптечку», доступную участникам клана.
-
-    <br><br>Расширены описания способностей и добавлены наглядные схемы их использования.
-
-    <br><br>Изменены правила способности «Перехват».
-
-    <br><br>⚠️ Тестовая версия. Возможны дальнейшие изменения и доработки.
-  </div>
+        <summary>3.0003.8 🟡 — Добавлена система кланов и союзов</summary>
+        <div class="content">
+            Добавлен новый раздел «Кланы», позволяющий игрокам создавать собственные кланы и объединяться в союзы.<br><br>
+            Добавлены клановые способности, включая общую «Клановую аптечку».<br><br>
+            Расширены описания способностей и добавлены наглядные схемы.<br><br>
+            Изменены правила способности «Перехват».<br><br>
+            ⚠️ Тестовая версия. Возможны дальнейшие изменения.
+        </div>
     </details>
-<details class="beta version">
-  <summary>3.04.8 🟣 — Кланы убраны из версии</summary>
-  <div class="content">
-    Вышла новая бета Ball Games.
 
-    <br><br>🏰 <strong>Кланы и союзы</strong><br>
-    Раздел «Кланы» убран из этой версии — кланы не входят в релиз 3.8.
-
-    <br><br>🔄 <strong>Кланы не отменены</strong><br>
-    Кланы переносятся на будущее и выйдут отдельным релизом после зимнего вайпа, на чистом сезоне. Вместе с ними вернутся клановые способности и «Клановая аптечка».
-
-    <br><br>🥷 <strong>Способности «Перехват» и «Рикошет»</strong><br>
-    Остаются без изменений: «Перехват» (35 побед) и «Рикошет» (40 побед) входят в 3.8, как и планировалось.
-
-    <br><br>🔧 <strong>Дальнейшие улучшения</strong><br>
-    В следующих обновлениях планируется дальнейшее улучшение и доработка новых функций Ball Games.
-  </div>
-</details>
-    <h2>⚽ Эпоха 4.0</h2>
-    <h2>🎑 Версия 4.1 </h2>
     <details class="beta version">
-  <summary>4.0001.1 🟡 — Система кланов и правки</summary>
-  <div class="content">
-    Добавлена полноценная система кланов и союзов: ограничение до 3 участников, запрет на выбивание союзников по клану, система союзов, клановые способности и клановая аптечка.
-
-    <br><br>Уточнены правила администрации, размеры игровых зон и расположение точек для Русской рулетки.
-
-    <br><br>Внесены небольшие изменения в систему предупреждений, мута, тайм-аута и бана.
-  </div>
+        <summary>3.04.8 🟣 — Кланы убраны из версии</summary>
+        <div class="content">
+            Вышла новая бета Ball Games.<br><br>
+            🏰 <strong>Кланы и союзы</strong><br>
+            Раздел «Кланы» убран из этой версии — кланы не входят в релиз 3.8.<br><br>
+            🔄 <strong>Кланы не отменены</strong><br>
+            Кланы переносятся на будущее и выйдут отдельным релизом после зимнего вайпа, на чистом сезоне. Вместе с ними вернутся клановые способности и «Клановая аптечка».<br><br>
+            🥷 <strong>Способности «Перехват» и «Рикошет»</strong><br>
+            Остаются без изменений: «Перехват» (35 побед) и «Рикошет» (40 побед) входят в 3.8.
+        </div>
     </details>
+
+    <details class="release version">
+        <summary>3.8 🔴 — Перехват и Рикошет</summary>
+        <div class="content">
+            Релиз Ball Games 3.8 (как на основном сайте).<br><br>
+            🥷 <strong>«Перехват»</strong> — с 35 побед.<br>
+            🌀 <strong>«Рикошет»</strong> — с 40 побед (вместо «Точного броска»).<br><br>
+            🏰 Кланы в этот релиз не вошли: они отложены и готовятся отдельно (в том числе на тестовом сайте).<br><br>
+            📦 Промежуточная версия перед полноценной эпохой 4.X.
+        </div>
+    </details>
+
+    <!-- ==================== ЭПОХА 4 ==================== -->
+    <div class="epoch" id="epoch-4">
+        <div class="epoch-badge"><span class="icon">⚽</span> Эпоха 4.X</div>
     </div>
-</details>
 
+    <div class="version-group">🎑 Версия 4.1</div>
 
-
-
-
-
+    <details class="snapshot version">
+        <summary>4.0001.1 🟡 — Система кланов и правки</summary>
+        <div class="content">
+            Добавлена полноценная система кланов и союзов: ограничение до 3 участников, запрет на выбивание союзников по клану, система союзов, клановые способности и клановая аптечка.<br><br>
+            Уточнены правила администрации, размеры игровых зон и расположение точек для Русской рулетки.<br><br>
+            Внесены небольшие изменения в систему предупреждений, мута, тайм-аута и бана.
+        </div>
+    </details>
 
     <!-- ==================== БУДУЩЕЕ ==================== -->
+    <div class="epoch future" id="future">
+        <div class="epoch-badge"><span class="icon">🔮</span> Будущие версии</div>
+    </div>
 
-    <h2>🔮 Будущие версии</h2>
-
-    <div class="current">
+    <div class="future-box">
         <strong>Следующий релиз ещё впереди</strong>
         <div class="note">
-            Новые версии будут добавляться только после появления
-            реальных изменений в Ball Games.
+            Новые версии будут добавляться только после появления реальных изменений в Ball Games.
         </div>
     </div>
 
 </div>
 
 <footer>
-    🏐 Ball Games — история развития проекта
+    🏐 Ball Games — история развития проекта<br>
+    <a href="https://ball-games-wine.vercel.app/index.html">Официальный сайт</a> ·
+    <a href="https://ball-games-wine.vercel.app/test.html">Тестовый сайт</a>
 </footer>
 
 </body>
-                                       </html>
+    </html>
